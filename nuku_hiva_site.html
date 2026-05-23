@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ════════════════════════════════════════════════
+     TITRE DE L'ONGLET NAVIGATEUR — à modifier
+════════════════════════════════════════════════ -->
+<title>Terre des Marquises — Excursions & Camping · Nuku Hiva</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Josefin+Sans:wght@300;400;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ════════════════════════════════════════════════
+   VARIABLES DE COULEURS — modifier si besoin
+════════════════════════════════════════════════ */
+:root {
+  --earth:  #2c1a0e;   /* brun très foncé  */
+  --bark:   #5c3520;   /* brun moyen       */
+  --warm:   #8b5e3c;   /* brun clair       */
+  --sand:   #c9a96e;   /* or sable         */
+  --cream:  #f7efe3;   /* crème            */
+  --pale:   #fdf8f2;   /* fond principal   */
+  --moss:   #3a5241;   /* vert foncé       */
+  --fern:   #4e7260;   /* vert fougère     */
+  --mist:   #e8ddd0;   /* beige clair      */
+  --text:   #1e1208;   /* texte principal  */
+  --textm:  #5a3e28;   /* texte secondaire */
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html  { scroll-behavior: smooth; font-size: 16px; }
+body  { background: var(--pale); color: var(--text); font-family: 'Lora', serif; overflow-x: hidden; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 2.5rem;
+  background: rgba(44,26,14,0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(201,169,110,0.2);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; color: var(--sand);
+  letter-spacing: 0.04em; font-style: italic;
+}
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: rgba(247,239,227,0.8); text-decoration: none; transition: color 0.25s;
+}
+.nav-links a:hover { color: var(--sand); }
+
+/* ── HERO ── */
+.hero {
+  position: relative; height: 100vh; min-height: 600px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  /* ▼▼▼ REMPLACER L'URL par le chemin vers votre photo hero ▼▼▼ */
+  background:
+    linear-gradient(to bottom, rgba(30,18,8,.35) 0%, rgba(30,18,8,.15) 40%, rgba(30,18,8,.62) 100%),
+    url('https://images.unsplash.com/photo-1589182337358-2cb63099350c?w=1600&q=80') center/cover no-repeat;
+  /* ▲▲▲ ex : url('images/hero.jpg') ▲▲▲ */
+}
+.hero-content { position: relative; text-align: center; padding: 0 1.5rem; }
+.hero-eyebrow {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--sand); margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeUp .8s .2s forwards;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  color: #fdf8f2; line-height: 1.08; margin-bottom: 1rem;
+  opacity: 0; animation: fadeUp .9s .4s forwards;
+}
+.hero-title em { color: var(--sand); font-style: italic; }
+.hero-sub {
+  font-family: 'Lora', serif; font-size: 1.05rem;
+  color: rgba(247,239,227,.85); max-width: 480px;
+  margin: 0 auto 2.5rem; line-height: 1.7; font-style: italic;
+  opacity: 0; animation: fadeUp .9s .6s forwards;
+}
+.hero-cta {
+  display: inline-block;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--earth); background: var(--sand);
+  padding: .85rem 2.5rem; text-decoration: none; border: none; cursor: pointer;
+  transition: background .25s, transform .2s;
+  opacity: 0; animation: fadeUp .9s .8s forwards;
+}
+.hero-cta:hover { background: #e0bb82; transform: translateY(-2px); }
+.hero-scroll {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  opacity: 0; animation: fadeUp 1s 1.2s forwards;
+}
+.hero-scroll span { font-family: 'Josefin Sans', sans-serif; font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(247,239,227,.6); }
+.scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--sand), transparent); animation: scrollPulse 2s infinite; }
+
+/* ── BANDEAU CHIFFRES ── */
+.about-strip {
+  background: var(--earth);
+  padding: 3rem 2.5rem;
+  display: flex; align-items: center; justify-content: center;
+  gap: 3rem; flex-wrap: wrap;
+}
+.strip-item { display: flex; flex-direction: column; align-items: center; gap: .4rem; text-align: center; }
+.strip-num  { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--sand); font-style: italic; }
+.strip-label{ font-family: 'Josefin Sans', sans-serif; font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(247,239,227,.6); }
+.strip-divider { width: 1px; height: 50px; background: rgba(201,169,110,.3); }
+
+/* ── INTRO ── */
+.intro { padding: 6rem 2.5rem; max-width: 820px; margin: 0 auto; text-align: center; }
+.section-tag {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: .65rem; letter-spacing: .25em; text-transform: uppercase;
+  color: var(--fern); margin-bottom: 1rem; display: block;
+}
+.intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--earth); line-height: 1.2; margin-bottom: 1.5rem;
+}
+.intro p { font-size: 1rem; color: var(--textm); line-height: 1.9; max-width: 640px; margin: 0 auto; }
+
+/* ── GALERIE ── */
+.gallery {
+  display: grid; grid-template-columns: 2fr 1fr 1fr;
+  gap: 6px; padding: 0 6px 6px; height: 400px;
+}
+.gallery-item { overflow: hidden; position: relative; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; display: block; }
+.gallery-item:hover img { transform: scale(1.04); }
+
+/* ── EXCURSIONS ── */
+.excursions { background: var(--cream); padding: 6rem 2rem; }
+.excursions-header { text-align: center; max-width: 600px; margin: 0 auto 4rem; }
+.excursions-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--earth); margin-bottom: 1rem;
+}
+.excursions-header p { color: var(--textm); line-height: 1.8; font-style: italic; }
+.excursions-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+}
+.exc-card {
+  background: #fff; border: 1px solid var(--mist);
+  overflow: hidden; cursor: pointer;
+  transition: transform .3s, box-shadow .3s;
+}
+.exc-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(44,26,14,.12); }
+.exc-img  { height: 200px; overflow: hidden; position: relative; }
+.exc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.exc-card:hover .exc-img img { transform: scale(1.06); }
+.exc-tag {
+  position: absolute; top: 1rem; left: 1rem;
+  font-family: 'Josefin Sans', sans-serif; font-size: .6rem;
+  letter-spacing: .18em; text-transform: uppercase;
+  background: var(--earth); color: var(--sand); padding: .3rem .7rem;
+}
+.exc-body { padding: 1.5rem; }
+.exc-body h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--earth); margin-bottom: .6rem; }
+.exc-body p  { font-size: .88rem; color: var(--textm); line-height: 1.75; margin-bottom: 1rem; }
+.exc-meta { display: flex; gap: 1rem; flex-wrap: wrap; }
+.exc-meta span {
+  font-family: 'Josefin Sans', sans-serif; font-size: .65rem;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--fern);
+}
+.exc-meta span::before { content: '● '; font-size: .5rem; vertical-align: 1px; }
+
+/* ── MODALE ── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(20,10,4,.75); backdrop-filter: blur(4px);
+  align-items: center; justify-content: center; padding: 1rem;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--pale); max-width: 600px; width: 100%;
+  max-height: 90vh; overflow-y: auto; position: relative;
+}
+.modal-img    { width: 100%; height: 240px; object-fit: cover; }
+.modal-body   { padding: 2rem; }
+.modal-tag    { font-family: 'Josefin Sans', sans-serif; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--fern); margin-bottom: .5rem; display: block; }
+.modal-body h2{ font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--earth); margin-bottom: 1rem; }
+.modal-body p { color: var(--textm); line-height: 1.85; font-size: .95rem; margin-bottom: 1.5rem; }
+.modal-details{ display: flex; gap: 1.5rem; flex-wrap: wrap; border-top: 1px solid var(--mist); padding-top: 1.2rem; margin-bottom: 1.5rem; }
+.modal-details div   { display: flex; flex-direction: column; gap: .2rem; }
+.modal-details .label{ font-family: 'Josefin Sans', sans-serif; font-size: .6rem; letter-spacing: .15em; text-transform: uppercase; color: rgba(90,62,40,.5); }
+.modal-details .val  { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--earth); }
+.modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  background: var(--earth); color: var(--sand);
+  border: none; width: 36px; height: 36px; font-size: 1.2rem;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-family: 'Josefin Sans', sans-serif;
+}
+.btn-contact {
+  display: inline-block;
+  font-family: 'Josefin Sans', sans-serif; font-size: .7rem;
+  letter-spacing: .15em; text-transform: uppercase;
+  background: var(--earth); color: var(--sand);
+  padding: .8rem 2rem; border: none; cursor: pointer; transition: background .2s;
+}
+.btn-contact:hover { background: var(--bark); }
+
+/* ── CONTACT ── */
+.contact { background: var(--earth); padding: 6rem 2rem; text-align: center; }
+.contact h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem,3.5vw,2.5rem); color: var(--cream); margin-bottom: 1rem; font-style: italic; }
+.contact p  { color: rgba(247,239,227,.7); font-size: .95rem; line-height: 1.8; max-width: 480px; margin: 0 auto 2.5rem; }
+.contact-info { display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+.contact-info div    { display: flex; flex-direction: column; gap: .3rem; align-items: center; }
+.contact-info .c-label{ font-family: 'Josefin Sans', sans-serif; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--sand); }
+.contact-info .c-val  { color: rgba(247,239,227,.85); font-size: .95rem; }
+
+/* ── FOOTER ── */
+footer {
+  background: rgba(20,10,4,.98); padding: 1.5rem 2.5rem;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+}
+footer .f-logo { font-family: 'Playfair Display', serif; color: var(--sand); font-style: italic; font-size: 1rem; }
+footer p { font-family: 'Josefin Sans', sans-serif; font-size: .6rem; letter-spacing: .12em; color: rgba(247,239,227,.35); text-transform: uppercase; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp      { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes scrollPulse { 0%,100% { opacity:.4; } 50% { opacity:1; } }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .gallery { grid-template-columns: 1fr 1fr; height: 300px; }
+  .about-strip { gap: 1.5rem; }
+  .strip-divider { display: none; }
+  nav { padding: 1rem 1.25rem; }
+  .nav-links { gap: 1.2rem; }
+  .nav-links a { font-size: .65rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════
+     NAVIGATION
+     Modifier : nom du logo, libellés des liens
+════════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-logo">Terre des Marquises</div>
+  <div class="nav-links">
+    <a href="#accueil">Accueil</a>
+    <a href="#excursions">Excursions</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+
+<!-- ════════════════════════════════════════════════
+     SECTION HERO (bannière plein écran)
+     Modifier : sous-titre géographique, titre,
+                accroche, et l'URL de l'image
+                dans la variable CSS .hero-bg
+════════════════════════════════════════════════ -->
+<section class="hero" id="accueil">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Nuku Hiva · Îles Marquises · Polynésie française</p>
+    <h1 class="hero-title">L'Âme des<br><em>Marquises</em></h1>
+    <p class="hero-sub">Excursions 4x4, randonnées sauvages, nuits sous les étoiles du Pacifique</p>
+    <a class="hero-cta" href="#excursions">Découvrir nos excursions</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Défiler</span>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     BANDEAU CHIFFRES CLÉS
+     Modifier : les 4 valeurs et leurs libellés
+════════════════════════════════════════════════ -->
+<div class="about-strip">
+  <div class="strip-item">
+    <span class="strip-num">15+</span>
+    <span class="strip-label">Années d'expérience</span>
+  </div>
+  <div class="strip-divider"></div>
+  <div class="strip-item">
+    <span class="strip-num">6</span>
+    <span class="strip-label">Excursions proposées</span>
+  </div>
+  <div class="strip-divider"></div>
+  <div class="strip-item">
+    <span class="strip-num">100%</span>
+    <span class="strip-label">Guides locaux</span>
+  </div>
+  <div class="strip-divider"></div>
+  <div class="strip-item">
+    <span class="strip-num">∞</span>
+    <span class="strip-label">Souvenirs inoubliables</span>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════
+     SECTION PRÉSENTATION
+     Modifier : sous-titre, titre h2, paragraphe
+════════════════════════════════════════════════ -->
+<section class="intro">
+  <span class="section-tag">Notre histoire</span>
+  <h2>Nés ici, passionnés par cette terre</h2>
+  <p>
+    Au cœur du Pacifique, Nuku Hiva est une île sauvage et mystérieuse, sculptée par les volcans et
+    gardée par une nature intacte. Nous sommes une équipe de guides marquésiens passionnés, prêts à
+    vous emmener là où peu de voyageurs osent aller — dans les vallées cachées, au pied des cascades
+    secrètes, et autour du feu sous un ciel étoilé sans égal.
+  </p>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     GALERIE PHOTOS (3 photos)
+     Remplacer les src par vos propres images
+     ex : src="images/photo1.jpg"
+════════════════════════════════════════════════ -->
+<div class="gallery">
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=800&q=80" alt="Paysage Marquises">
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Montagne tropicale">
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80" alt="Océan Pacifique">
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════
+     SECTION EXCURSIONS
+     Modifier : chapeau de section (h2 / paragraphe)
+     Les cartes sont générées par le JS ci-dessous
+════════════════════════════════════════════════ -->
+<section class="excursions" id="excursions">
+  <div class="excursions-header">
+    <span class="section-tag">Ce que nous proposons</span>
+    <h2>Nos Excursions</h2>
+    <p>Chaque aventure est pensée pour vous faire vivre Nuku Hiva au plus près — loin des sentiers battus, au rythme de l'île.</p>
+  </div>
+  <div class="excursions-grid" id="exc-grid"></div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     SECTION CONTACT
+     Modifier : texte, numéro, email, localisation
+════════════════════════════════════════════════ -->
+<section class="contact" id="contact">
+  <h2>Prêt pour l'aventure ?</h2>
+  <p>Contactez-nous pour réserver votre excursion ou obtenir un devis personnalisé. Nous répondons dans la journée.</p>
+  <a class="btn-contact" href="mailto:contact@terredemarquises.pf">Nous contacter</a>
+  <div class="contact-info">
+    <div>
+      <span class="c-label">Téléphone</span>
+      <span class="c-val">+689 XX XX XX XX</span>   <!-- ← modifier -->
+    </div>
+    <div>
+      <span class="c-label">Email</span>
+      <span class="c-val">contact@terredemarquises.pf</span>   <!-- ← modifier -->
+    </div>
+    <div>
+      <span class="c-label">Localisation</span>
+      <span class="c-val">Taiohae, Nuku Hiva</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     PIED DE PAGE
+     Modifier : nom, année
+════════════════════════════════════════════════ -->
+<footer>
+  <div class="f-logo">Terre des Marquises</div>
+  <p>© 2025 · Taiohae, Nuku Hiva · Tous droits réservés</p>
+</footer>
+
+
+<!-- ════════════════════════════════════════════════
+     MODALE (s'ouvre au clic sur une excursion)
+     Ne pas modifier la structure HTML
+════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <img class="modal-img" id="m-img" src="" alt="">
+    <div class="modal-body">
+      <span class="modal-tag" id="m-tag"></span>
+      <h2 id="m-title"></h2>
+      <p id="m-desc"></p>
+      <div class="modal-details">
+        <div><span class="label">Durée</span><span class="val" id="m-dur"></span></div>
+        <div><span class="label">Difficulté</span><span class="val" id="m-diff"></span></div>
+        <div><span class="label">Groupe</span><span class="val" id="m-grp"></span></div>
+      </div>
+      <button class="btn-contact" onclick="closeModal()">Réserver cette excursion</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+/* ════════════════════════════════════════════════
+   DONNÉES DES EXCURSIONS
+   Modifier chaque objet :
+     tag    → étiquette colorée sur la photo
+     title  → titre de la carte
+     short  → texte court affiché sur la carte
+     long   → texte long affiché dans la modale (remplacer le lorem ipsum)
+     img    → URL ou chemin local de la photo  ex: 'images/excursion1.jpg'
+     dur    → durée
+     diff   → difficulté
+     grp    → taille du groupe
+════════════════════════════════════════════════ */
+const excursions = [
+  {
+    tag:   "4x4 Tout-terrain",
+    title: "Traversée de l'Île en 4x4",
+    short: "Partez à la conquête des pistes rouges de Nuku Hiva à bord de nos 4x4. Vallées encaissées, plateaux ventus et panoramas à couper le souffle vous attendent.",
+    long:  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    img:   "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&q=80",
+    dur:   "Journée complète",
+    diff:  "Modéré",
+    grp:   "2–8 personnes"
+  },
+  {
+    tag:   "Randonnée",
+    title: "Cascades & Vallées Secrètes",
+    short: "Un trek au cœur de la végétation luxuriante de Nuku Hiva pour atteindre les cascades cachées que seuls les locaux connaissent.",
+    long:  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+    img:   "https://images.unsplash.com/photo-1565118531796-763e5082d113?w=800&q=80",
+    dur:   "Demi-journée ou journée",
+    diff:  "Modéré à difficile",
+    grp:   "2–6 personnes"
+  },
+  {
+    tag:   "Culture",
+    title: "Villages & Sites Tribaux",
+    short: "Découvrez l'histoire et la culture marquisienne à travers la visite de sites sacrés (me'ae), tiki ancestraux et villages traditionnels.",
+    long:  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+    img:   "https://images.unsplash.com/photo-1596803244618-8dea9c0e6d0f?w=800&q=80",
+    dur:   "Demi-journée",
+    diff:  "Facile",
+    grp:   "2–10 personnes"
+  },
+  {
+    tag:   "Camping",
+    title: "Nuit Sous les Étoiles",
+    short: "Une nuit de camping sauvage dans les hauteurs de Nuku Hiva. Feu de camp, ciel étoilé du Pacifique, repas traditionnel marquésien.",
+    long:  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+    img:   "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=800&q=80",
+    dur:   "1 nuit / 2 jours",
+    diff:  "Modéré",
+    grp:   "2–8 personnes"
+  },
+  {
+    tag:   "Transfert",
+    title: "Transferts & Liaisons",
+    short: "Aéroport de Taiohae, ports, villages éloignés — nous assurons vos transferts en toute sécurité et confort, à toute heure.",
+    long:  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    img:   "https://images.unsplash.com/photo-1532339142463-fd0a8979791a?w=800&q=80",
+    dur:   "Sur demande",
+    diff:  "—",
+    grp:   "1–8 personnes"
+  },
+  {
+    tag:   "Pêche",
+    title: "Pêche & Littoral",
+    short: "Partez en mer avec nos pêcheurs locaux pour une matinée de pêche traditionnelle au large de Nuku Hiva, suivie d'un repas sur la plage.",
+    long:  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+    img:   "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=800&q=80",
+    dur:   "Demi-journée",
+    diff:  "Facile",
+    grp:   "2–6 personnes"
+  }
+];
+
+/* ── Génération des cartes (ne pas modifier) ── */
+const grid = document.getElementById('exc-grid');
+excursions.forEach((e, i) => {
+  const card = document.createElement('div');
+  card.className = 'exc-card';
+  card.innerHTML = `
+    <div class="exc-img">
+      <img src="${e.img}" alt="${e.title}" loading="lazy">
+      <span class="exc-tag">${e.tag}</span>
+    </div>
+    <div class="exc-body">
+      <h3>${e.title}</h3>
+      <p>${e.short}</p>
+      <div class="exc-meta">
+        <span>${e.dur}</span>
+        <span>${e.diff !== '—' ? e.diff : 'Tous niveaux'}</span>
+      </div>
+    </div>`;
+  card.onclick = () => openModal(i);
+  grid.appendChild(card);
+});
+
+/* ── Gestion modale (ne pas modifier) ── */
+function openModal(i) {
+  const e = excursions[i];
+  document.getElementById('m-img').src   = e.img;
+  document.getElementById('m-tag').textContent   = e.tag;
+  document.getElementById('m-title').textContent = e.title;
+  document.getElementById('m-desc').textContent  = e.long;
+  document.getElementById('m-dur').textContent   = e.dur;
+  document.getElementById('m-diff').textContent  = e.diff === '—' ? 'Tous niveaux' : e.diff;
+  document.getElementById('m-grp').textContent   = e.grp;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+document.getElementById('modal').addEventListener('click', function(ev) {
+  if (ev.target === this) closeModal();
+});
+</script>
+
+</body>
+</html>
